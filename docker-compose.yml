@@ -1,0 +1,24 @@
+services:
+  mysql:
+    image: mysql:8.0 # Official MySQL image from Docker Hub
+    container_name: mysql_movie_container
+    restart: always # Always restart the container if it stops
+    environment:
+      MYSQL_ROOT_PASSWORD: movie-secret-pw
+      MYSQL_DATABASE: movie_db
+      MYSQL_USER: movie_user
+      MYSQL_PASSWORD: movie_password
+    ports:
+      - "3309:3306" # Map host port 3306 to container port 3306
+    volumes:
+      - mysql_movie_data:/var/lib/mysql #Persistent data as Docker volume
+  adminer:
+    image: adminer
+    container_name: adminer_movie_ui
+    ports:
+      - "8080:8080"
+    depends_on:
+      - mysql
+
+volumes:
+  mysql_movie_data:
